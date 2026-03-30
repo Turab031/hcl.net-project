@@ -1,0 +1,56 @@
+<div class="form-container">
+  <div class="card form-card">
+    <div class="form-header">
+      <h2>{{ isEditMode ? 'Edit Task' : 'Create New Task' }}</h2>
+      <a routerLink="/tasks" class="btn">Cancel</a>
+    </div>
+
+    <form [formGroup]="taskForm" (ngSubmit)="onSubmit()">
+      
+      <div class="form-group">
+        <label for="title">Title <span class="required">*</span></label>
+        <input 
+          type="text" 
+          id="title" 
+          formControlName="title" 
+          class="form-control" 
+          [class.is-invalid]="taskForm.get('title')?.invalid && taskForm.get('title')?.touched"
+          placeholder="Enter task title">
+        <div *ngIf="taskForm.get('title')?.invalid && taskForm.get('title')?.touched" class="error-feedback">
+          <small *ngIf="taskForm.get('title')?.errors?.['required']">Title is required.</small>
+          <small *ngIf="taskForm.get('title')?.errors?.['maxlength']">Title cannot exceed 100 characters.</small>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea 
+          id="description" 
+          formControlName="description" 
+          class="form-control" 
+          rows="4" 
+          [class.is-invalid]="taskForm.get('description')?.invalid && taskForm.get('description')?.touched"
+          placeholder="Enter task description (optional)"></textarea>
+        <div *ngIf="taskForm.get('description')?.invalid && taskForm.get('description')?.touched" class="error-feedback">
+          <small *ngIf="taskForm.get('description')?.errors?.['maxlength']">Description cannot exceed 500 characters.</small>
+        </div>
+      </div>
+
+      <div class="form-group form-check">
+        <input 
+          type="checkbox" 
+          id="isCompleted" 
+          formControlName="isCompleted" 
+          class="form-check-input">
+        <label for="isCompleted" class="form-check-label">Mark as completed</label>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary submit-btn" [disabled]="taskForm.invalid || loading">
+          {{ loading ? 'Saving...' : (isEditMode ? 'Update Task' : 'Create Task') }}
+        </button>
+      </div>
+      
+    </form>
+  </div>
+</div>

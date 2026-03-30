@@ -1,0 +1,41 @@
+@model IEnumerable<TaskApp.API.Models.TaskItem>
+
+@{
+    ViewData["Title"] = "Task List - MVC";
+}
+
+<h1>Task List (MVC Server Rendered)</h1>
+<p>This is a simple server-side rendered view of the tasks fetching from the database.</p>
+
+<table border="1" style="width:100%; border-collapse: collapse; text-align: left;">
+    <thead>
+        <tr style="background-color: #ddd;">
+            <th>ID</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Created At</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var task in Model)
+            {
+                <tr>
+                    <td>@task.Id</td>
+                    <td>@task.Title</td>
+                    <td>@task.Description</td>
+                    <td>@(task.IsCompleted ? "Completed" : "Pending")</td>
+                    <td>@task.CreatedAt.ToString("g")</td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="5" style="text-align:center;">No tasks found. Go to the Angular App to add some!</td>
+            </tr>
+        }
+    </tbody>
+</table>
